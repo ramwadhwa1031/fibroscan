@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowUpRight, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { LogoMark } from '@/components/Brand/LogoMark';
 import { BUSINESS, buildWhatsAppUrl } from '@/data/business';
 import { normalizePathname, withBase } from '@/utils/url';
@@ -15,6 +15,12 @@ const NAV_LINKS = [
   { label: 'Fatty Liver & Fibrosis', href: '/fatty-liver-fibroscan/' },
   { label: 'Procedure & FAQ', href: '/fibroscan-procedure/' },
   { label: 'Contact', href: '/contact/' },
+];
+
+const MOBILE_QUICK_LINKS = [
+  { label: 'Our Equipment', href: '/our-equipment/' },
+  { label: 'About FibroScan', href: '/about-fibroscan/' },
+  { label: 'Health Guides', href: '/health-resources/' },
 ];
 
 const TOP_MARQUEE_ITEMS = [
@@ -49,14 +55,17 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ initialPath }) => {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const prev = document.body.style.overflow;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
       window.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
@@ -209,62 +218,162 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ initialPath }) => {
       </header>
       </div>
 
-      {/* Mobile full-screen menu */}
+      {/* Mobile full-screen app menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[95] flex flex-col bg-botanical text-ivory-light lg:hidden"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 top-0 z-[120] flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-gradient-to-b from-[#173026] via-[#213F33] to-[#13261E] text-ivory-light lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
           >
-            <div className="flex h-[62px] items-center justify-between border-b border-ivory/15 px-5" style={{ marginTop: 'env(safe-area-inset-top, 0px)' }}>
-              <span className="font-serif text-lg tracking-[0.04em]">TRICITY</span>
+            {/* Ambient champagne glow */}
+            <div
+              className="pointer-events-none absolute -right-20 top-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
+              style={{ background: 'radial-gradient(circle, #D69A58 0%, transparent 70%)' }}
+              aria-hidden="true"
+            />
+
+            {/* Top brand bar */}
+            <div
+              className="relative z-10 flex shrink-0 items-center justify-between border-b border-ivory/15 px-5 py-3.5"
+              style={{ paddingTop: 'calc(0.9rem + env(safe-area-inset-top, 0px))' }}
+            >
+              <a href={withBase('/')} onClick={() => setMenuOpen(false)} className="inline-flex items-center gap-2.5">
+                <LogoMark className="h-9 w-9 shrink-0" />
+                <span className="flex flex-col leading-none">
+                  <span className="font-serif text-[1.12rem] font-normal tracking-[0.04em] text-[#F5F1E7]">
+                    TRICITY
+                  </span>
+                  <span className="mt-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#E6B982]">
+                    Fibroscan Diagnostic
+                  </span>
+                </span>
+              </a>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-ivory/10 text-ivory-light"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-ivory/10 text-ivory-light transition active:scale-95"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <ul className="flex-1 space-y-2 overflow-y-auto px-5 py-8">
-              {NAV_LINKS.map((item, idx) => (
-                <motion.li
-                  key={item.href}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 + idx * 0.05, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
+
+            {/* Scrollable navigation area */}
+            <div className="relative z-10 min-h-0 flex-1 overflow-y-auto px-5 py-5">
+              <p className="mb-2 inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#E6B982]">
+                <span className="inline-block h-[1.5px] w-5 bg-[#D69A58]" aria-hidden="true" />
+                Menu
+              </p>
+
+              <ul>
+                {NAV_LINKS.map((item, idx) => {
+                  const active = isActive(item.href);
+                  return (
+                    <motion.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.04 + idx * 0.045, duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <a
+                        href={withBase(item.href)}
+                        onClick={() => setMenuOpen(false)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`flex items-center gap-3.5 border-b border-ivory/12 py-3.5 transition ${
+                          active ? 'text-[#F7F3EA]' : 'text-ivory/82 hover:text-[#F7F3EA]'
+                        }`}
+                      >
+                        <span
+                          className={`font-serif text-[1.05rem] leading-none tabular-nums ${
+                            active ? 'text-[#E6B982]' : 'text-ivory/40'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={`flex-1 font-serif text-[1.58rem] font-normal leading-tight tracking-[0.005em] ${
+                            active ? 'text-[#F7F3EA]' : ''
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                        {active ? (
+                          <span className="rounded-full bg-[#D69A58]/22 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F3D19E] ring-1 ring-[#D69A58]/50">
+                            Current
+                          </span>
+                        ) : (
+                          <ArrowUpRight className="h-[18px] w-[18px] shrink-0 text-[#E6B982]/75" aria-hidden="true" />
+                        )}
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              {/* Quick subpage links */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {MOBILE_QUICK_LINKS.map((q) => (
                   <a
-                    href={withBase(item.href)}
+                    key={q.href}
+                    href={withBase(q.href)}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between border-b border-ivory/12 py-4 font-serif text-[1.75rem] leading-tight text-ivory-light"
+                    className="inline-flex items-center gap-1 rounded-full border border-ivory/18 bg-ivory/8 px-3.5 py-1.5 text-[12px] font-medium text-ivory/88 transition hover:bg-ivory/15"
                   >
-                    {item.label}
-                    <ArrowUpRight className="h-5 w-5 text-champagne-light" aria-hidden="true" />
+                    {q.label}
+                    <ArrowUpRight className="h-3 w-3 text-[#E6B982]" aria-hidden="true" />
                   </a>
-                </motion.li>
-              ))}
-            </ul>
-            <div className="space-y-2.5 border-t border-ivory/15 px-5 pt-4" style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}>
+                ))}
+              </div>
+
+              {/* Compact clinic card for balanced rhythm */}
+              <div className="mt-5 rounded-2xl border border-ivory/14 bg-ivory/8 p-4 backdrop-blur-sm">
+                <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-ivory/85">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E6B982]" aria-hidden="true" />
+                  <span>{BUSINESS.address.full}</span>
+                </p>
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="mt-2.5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#F3D19E]"
+                >
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                  {BUSINESS.phoneDisplay}
+                </a>
+              </div>
+            </div>
+
+            {/* Bottom action dock with safe-area breathing room */}
+            <div
+              className="relative z-10 shrink-0 space-y-2.5 border-t border-ivory/15 bg-[#12241C]/92 px-5 pt-3.5 backdrop-blur-md"
+              style={{ paddingBottom: 'calc(1.35rem + env(safe-area-inset-bottom, 0px))' }}
+            >
               <button type="button" onClick={openBooking} className="btn-champagne w-full">
                 Book Appointment
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline-light w-full"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp
-              </a>
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-ivory/30 bg-ivory/8 px-4 text-[12.5px] font-semibold uppercase tracking-[0.09em] text-ivory-light transition active:scale-[0.98]"
+                >
+                  <Phone className="h-4 w-4 text-[#E6B982]" aria-hidden="true" />
+                  Call
+                </a>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-ivory/30 bg-ivory/8 px-4 text-[12.5px] font-semibold uppercase tracking-[0.09em] text-ivory-light transition active:scale-[0.98]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#E6B982]" aria-hidden="true" />
+                  WhatsApp
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
