@@ -1,0 +1,71 @@
+---
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import ResponsivePicture from '@/components/UI/ResponsivePicture.astro';
+import { MagneticButton } from '@/components/Motion/MagneticButton';
+import { withBase } from '@/utils/url';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Liver Fibrosis & Cirrhosis', path: '/liver-fibrosis-cirrhosis/' },
+];
+---
+
+<MainLayout
+  title="Liver Fibrosis & Cirrhosis Assessment | Mohali"
+  description="Understand liver fibrosis, cirrhosis, underlying liver conditions, and the role of non-invasive liver stiffness assessment in Mohali."
+  canonicalPath="/liver-fibrosis-cirrhosis/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-ivory pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <div class="container-editorial">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="max-w-3xl">
+        <span class="eyebrow">Clinical Overview</span>
+        <h1 class="mt-4 font-serif text-display-xl text-botanical-deep">Liver Fibrosis &amp; Cirrhosis</h1>
+        <p class="mt-4 text-[16.5px] leading-[1.75] text-charcoal-soft">
+          Understanding liver scarring early helps physicians guide monitoring and follow-up care without invasive testing in suitable patients.
+        </p>
+      </div>
+      <div class="mt-10 overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+        <div class="aspect-[16/9]">
+          <ResponsivePicture
+            imageKey="fibrosis-tissue"
+            alt="Illustration comparing healthy liver tissue and fibrosis"
+            priority={true}
+            sizes="(max-width: 1280px) 100vw, 1240px"
+            imgClass="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-sage/55 py-20">
+    <div class="container-editorial grid gap-10 md:grid-cols-2">
+      <div class="rounded-[1.75rem] border border-botanical/14 bg-ivory-light p-8">
+        <h2 class="font-serif text-[1.9rem] text-botanical-deep">Liver Fibrosis</h2>
+        <p class="mt-3 text-[15px] leading-[1.75] text-charcoal-soft">
+          Ongoing liver inflammation can gradually lead to extra fibrous tissue. Because early fibrosis rarely causes symptoms, doctors may use a liver stiffness test to check elasticity proactively.
+        </p>
+      </div>
+      <div class="rounded-[1.75rem] border border-botanical/14 bg-ivory-light p-8">
+        <h2 class="font-serif text-[1.9rem] text-botanical-deep">Cirrhosis</h2>
+        <p class="mt-3 text-[15px] leading-[1.75] text-charcoal-soft">
+          Advanced long-term scarring alters liver structure and requires consistent specialist care. FibroScan supports point-of-care indication and referral planning alongside clinical review.
+        </p>
+      </div>
+    </div>
+    <div class="container-editorial mt-10 flex flex-wrap gap-3">
+      <MagneticButton client:visible dataOpenAppointment={true} className="btn-primary">
+        Book Appointment
+        <ArrowUpRight className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+      </MagneticButton>
+      <a href={withBase('/fatty-liver-fibroscan/')} class="btn-outline">
+        Fatty Liver &amp; Fibrosis
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</MainLayout>

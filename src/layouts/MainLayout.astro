@@ -1,0 +1,71 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import SEOHead, { type BreadcrumbItem } from '@/components/SEO/SEOHead.astro';
+import { SiteHeader } from '@/components/Header/SiteHeader';
+import { MobileBottomBar } from '@/components/MobileBottomBar/MobileBottomBar';
+import { AppointmentSheet } from '@/components/AppointmentSheet/AppointmentSheet';
+import { ScrollProgress } from '@/components/Motion/ScrollProgress';
+import { LiverLoader } from '@/components/Motion/LiverLoader';
+import Footer from '@/components/Footer/Footer.astro';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  publishDate?: string;
+  noindex?: boolean;
+  includeServiceSchema?: boolean;
+}
+
+const props = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <SEOHead {...props} />
+    <ClientRouter />
+    <script is:inline>
+      document.documentElement.classList.add('js-ready');
+      try {
+        if (window.sessionStorage.getItem('tfd_loader_seen') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('tfd-splash-seen');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="flex min-h-[100dvh] flex-col bg-ivory text-charcoal selection:bg-botanical/15">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <LiverLoader client:load transition:persist="liver-loader" />
+
+    <div style="view-transition-name: scroll-progress;">
+      <ScrollProgress client:load transition:persist="scroll-progress" />
+    </div>
+    <SiteHeader client:load transition:persist="site-header" initialPath={currentPath} />
+
+    <main
+      id="main-content"
+      class="flex-1 pt-[96px] lg:pt-[110px]"
+      style="view-transition-name: main-stage;"
+    >
+      <slot />
+    </main>
+
+    <Footer />
+
+    <MobileBottomBar client:load transition:persist="mobile-bar" initialPath={currentPath} />
+    <AppointmentSheet client:load transition:persist="appointment-sheet" />
+
+    <script>
+      import { cleanupMotionSystem, initMotionSystem } from '@/scripts/motion';
+      document.addEventListener('astro:before-swap', () => cleanupMotionSystem());
+      document.addEventListener('astro:page-load', () => initMotionSystem());
+    </script>
+  </body>
+</html>

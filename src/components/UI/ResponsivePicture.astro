@@ -1,0 +1,45 @@
+---
+import { withBase } from '@/utils/url';
+import { IMAGE_MANIFEST, type ImageKey } from '@/data/image-manifest';
+
+interface Props {
+  imageKey: ImageKey;
+  alt: string;
+  class?: string;
+  imgClass?: string;
+  sizes?: string;
+  priority?: boolean;
+  decoding?: 'async' | 'sync' | 'auto';
+}
+
+const {
+  imageKey,
+  alt,
+  class: className = '',
+  imgClass = 'h-full w-full object-cover',
+  sizes = '(max-width: 768px) 100vw, (max-width: 1280px) 60vw, 800px',
+  priority = false,
+  decoding = priority ? 'sync' : 'async',
+} = Astro.props;
+
+const asset = IMAGE_MANIFEST[imageKey];
+const avifSrcSet = asset.widths.map((w) => `${withBase(`${asset.basePath}-${w}.avif`)} ${w}w`).join(', ');
+const webpSrcSet = asset.widths.map((w) => `${withBase(`${asset.basePath}-${w}.webp`)} ${w}w`).join(', ');
+const fallbackSrc = withBase(`${asset.basePath}-${asset.widths[asset.widths.length - 1]}.webp`);
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+  <img
+    src={fallbackSrc}
+    alt={alt}
+    width={asset.width}
+    height={asset.height}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding={decoding}
+    class={imgClass}
+  />
+</picture>

@@ -1,0 +1,36 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import { BUSINESS } from '@/data/business';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Privacy Policy', path: '/privacy-policy/' },
+];
+---
+
+<MainLayout
+  title="Privacy Policy | Tricity Fibroscan Diagnostic"
+  description="Privacy details for Tricity Fibroscan Diagnostic, Phase 11, Mohali."
+  canonicalPath="/privacy-policy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-ivory pb-10 pt-12 lg:pt-16">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="font-serif text-display-lg text-botanical-deep">Privacy Policy</h1>
+    </div>
+  </section>
+  <section class="bg-ivory-light py-14">
+    <div class="container-narrow prose-editorial">
+      <h2>Static Website Privacy</h2>
+      <p>
+        This website for {BUSINESS.name} runs as a static site without user accounts or server databases. Personal or medical information is never stored in browser storage.
+      </p>
+      <h2>Enquiries via Phone or WhatsApp</h2>
+      <p>
+        When you call <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a> or open a pre-filled WhatsApp enquiry, communication happens directly through your phone carrier or WhatsApp under their respective privacy policies. Avoid sending sensitive medical documents online.
+      </p>
+    </div>
+  </section>
+</MainLayout>

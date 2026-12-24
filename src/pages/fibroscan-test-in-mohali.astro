@@ -1,0 +1,201 @@
+---
+import { ArrowRight, ArrowUpRight, Check, MapPin, MessageCircle, Phone } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import { Soft3DBackground } from '@/components/Motion/Soft3DBackground';
+import { MagneticButton } from '@/components/Motion/MagneticButton';
+import { TiltCard } from '@/components/Motion/TiltCard';
+import { FAQAccordion } from '@/components/FAQ/FAQAccordion';
+import { BUSINESS, buildWhatsAppUrl } from '@/data/business';
+import { FAQS } from '@/data/faqs';
+import { withBase } from '@/utils/url';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'FibroScan Test in Mohali', path: '/fibroscan-test-in-mohali/' },
+];
+
+const localFaqs = FAQS.slice(0, 5);
+---
+
+<MainLayout
+  title="FibroScan Test in Mohali, Phase 11 | Tricity Fibroscan Diagnostic"
+  description="Schedule a FibroScan test in Mohali at Ground Floor, near Khullar Dental, Phase 11, Tarf Kumbra. Non-invasive liver elastography and fatty liver scan. Call +91 84276 43831."
+  canonicalPath="/fibroscan-test-in-mohali/"
+  breadcrumbs={breadcrumbs}
+  includeServiceSchema={true}
+>
+  <!-- Botanical accent split hero -->
+  <section class="relative overflow-hidden bg-botanical text-ivory-light pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <div class="container-editorial relative">
+      <Breadcrumbs items={breadcrumbs} variant="light" />
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <span class="eyebrow-light">Phase 11 · Tarf Kumbra</span>
+          <h1 class="mt-4 font-serif text-display-xl text-ivory-light">
+            FibroScan Test in Mohali
+          </h1>
+          <p class="mt-4 max-w-xl text-[16px] leading-[1.74] text-ivory/82">
+            Tricity Fibroscan Diagnostic provides non-invasive liver elastography in Mohali using the Echosens FibroScan mini+ 430—measuring liver stiffness (VCTE) and fat content (CAP) without surgery or liver biopsy.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <MagneticButton client:visible dataOpenAppointment={true} className="btn-champagne">
+              Book Appointment
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            <a href={BUSINESS.phoneHref} class="btn-outline-light">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {BUSINESS.phoneDisplay}
+            </a>
+          </div>
+          <p class="mt-6 text-[13.5px] text-ivory/72">
+            Accessible for patients travelling from Chandigarh, Zirakpur, Kharar, and Panchkula.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 flex items-center justify-center">
+          <div class="relative w-full max-w-[520px]">
+            <div
+              className="pointer-events-none absolute inset-4 rounded-[2.5rem] blur-2xl"
+              style="background: radial-gradient(circle, rgba(230,185,130,0.28) 0%, transparent 72%);"
+              aria-hidden="true"
+            ></div>
+            <img
+              src={withBase('/images/device-cutout.webp')}
+              alt="FibroScan mini+ 430 machine for liver stiffness test in Mohali"
+              width={517}
+              height={363}
+              loading="eager"
+              class="relative mx-auto h-auto w-full object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.45)]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What the liver elastography test measures -->
+  <section class="relative overflow-hidden bg-ivory py-20 lg:py-24">
+    <Soft3DBackground client:visible variant="ivory" intensity={0.8} />
+    <div class="container-editorial relative">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5" data-reveal>
+          <span class="eyebrow">Assessment Scope</span>
+          <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+            Liver Stiffness Test &amp; Fatty Liver Scan
+          </h2>
+          <p class="mt-4 text-[15.5px] leading-[1.76] text-charcoal-soft">
+            Doctors recommend liver elastography Mohali testing alongside blood tests and routine ultrasound to evaluate fatty liver, fibrosis, cirrhosis, and chronic liver disease without invasive procedures in suitable patients.
+          </p>
+          <a href={withBase('/fatty-liver-fibroscan/')} class="mt-6 inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-botanical hover:text-champagne-deep">
+            Explore Fatty Liver &amp; Fibrosis
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <TiltCard client:visible className="rounded-[1.75rem] border border-botanical/14 bg-ivory-light p-7 shadow-editorial">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-deep">VCTE</span>
+            <h3 class="mt-2 font-serif text-[1.6rem] text-botanical-deep">Liver Stiffness</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-charcoal-soft">
+              Estimates tissue elasticity to aid evaluation of liver fibrosis and cirrhosis.
+            </p>
+          </TiltCard>
+          <TiltCard client:visible className="rounded-[1.75rem] border border-botanical/14 bg-ivory-light p-7 shadow-editorial">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-deep">CAP</span>
+            <h3 class="mt-2 font-serif text-[1.6rem] text-botanical-deep">Liver Fat Content</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-charcoal-soft">
+              Supports assessment of fatty change (steatosis) inside liver cells.
+            </p>
+          </TiltCard>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {BUSINESS.conditionsList.map((c) => (
+          <div class="flex items-center gap-3 rounded-2xl border border-botanical/14 bg-ivory-light px-5 py-3.5 text-[15px] font-medium text-botanical-deep">
+            <Check className="h-4 w-4 shrink-0 text-champagne-deep" aria-hidden="true" />
+            <span>{c.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Both real centre photographs side-by-side -->
+  <section class="bg-sage/60 py-20 lg:py-24">
+    <div class="container-editorial">
+      <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="eyebrow">Phase 11 Centre</span>
+          <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+            Our {BUSINESS.equipment.model} Setup
+          </h2>
+        </div>
+        <p class="text-[14.5px] text-charcoal-soft">12.1-inch touchscreen · About 6 kg · Battery operated</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="editorial-lift overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+          <img
+            src={withBase('/images/centre-device.webp')}
+            alt="FibroScan mini+ 430 installed at Tricity Fibroscan Diagnostic, Phase 11, Mohali"
+            width={1280}
+            height={720}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+        <div class="editorial-lift overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+          <img
+            src={withBase('/images/centre-suite.webp')}
+            alt="Examination trolley and couch setup at Tricity Fibroscan Diagnostic, Mohali"
+            width={1280}
+            height={960}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Map + FAQs -->
+  <section class="bg-ivory-light py-20 lg:py-24">
+    <div class="container-editorial grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="eyebrow">Location</span>
+        <h2 class="font-serif text-display-md text-botanical-deep">Visit Us in Phase 11</h2>
+        <p class="flex items-start gap-2.5 text-[15px] leading-relaxed text-charcoal-soft">
+          <MapPin className="mt-1 h-5 w-5 shrink-0 text-champagne-deep" aria-hidden="true" />
+          <span>{BUSINESS.address.full}</span>
+        </p>
+        <div class="overflow-hidden rounded-[1.5rem] border border-botanical/14">
+          <iframe
+            src={BUSINESS.address.mapsEmbedUrl}
+            title="Phase 11 Mohali FibroScan location map"
+            width="100%"
+            height="240"
+            style="border:0;"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={BUSINESS.phoneHref} class="btn-primary">
+            <Phone className="h-4 w-4" aria-hidden="true" /> Call {BUSINESS.phoneShort}
+          </a>
+          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <h3 class="mb-6 font-serif text-[2rem] text-botanical-deep">Quick Answers</h3>
+        <FAQAccordion client:visible items={localFaqs} />
+      </div>
+    </div>
+  </section>
+</MainLayout>

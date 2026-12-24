@@ -1,0 +1,38 @@
+/* Tricity Fibroscan Diagnostic — Mid-Toned Architectural Tokens */
+
+:root {
+  --color-sage: #c9d4c0;
+  --color-sage-light: #dce3d5;
+  --color-ivory: #e9e2d5;
+  --color-ivory-light: #efeae0;
+  --color-ivory-deep: #dfd6c5;
+  --color-stone: #c9c0b2;
+  --color-stone-deep: #aba192;
+  --color-botanical: #29483d;
+  --color-botanical-deep: #1d342c;
+  --color-botanical-soft: #355a4d;
+  --color-champagne: #d69a58;
+  --color-champagne-light: #e6b982;
+  --color-champagne-deep: #b67b3a;
+  --color-charcoal: #242925;
+  --color-charcoal-soft: #404741;
+  --color-charcoal-muted: #5d645e;
+
+  --surface-canvas: var(--color-ivory);
+  --surface-warm: var(--color-ivory-light);
+  --surface-sage: var(--color-sage);
+  --surface-stone: var(--color-stone);
+  --surface-botanical: var(--color-botanical);
+
+  --ink-primary: var(--color-charcoal);
+  --ink-secondary: var(--color-charcoal-soft);
+  --ink-muted: var(--color-charcoal-muted);
+  --ink-on-dark: #f2ede3;
+
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --mobile-bar-height: 76px;
+}

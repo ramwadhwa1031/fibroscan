@@ -1,0 +1,124 @@
+---
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import ResponsivePicture from '@/components/UI/ResponsivePicture.astro';
+import { ElastographyVisualizer } from '@/components/Motion/ElastographyVisualizer';
+import { Soft3DBackground } from '@/components/Motion/Soft3DBackground';
+import { MagneticButton } from '@/components/Motion/MagneticButton';
+import { withBase } from '@/utils/url';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Fatty Liver & Fibrosis', path: '/fatty-liver-fibroscan/' },
+];
+---
+
+<MainLayout
+  title="Fatty Liver & Fibrosis Scan in Mohali | Tricity Fibroscan Diagnostic"
+  description="Learn how a fatty liver scan and liver stiffness test in Mohali assess steatosis (CAP) and liver fibrosis (VCTE) non-invasively without surgery or biopsy."
+  canonicalPath="/fatty-liver-fibroscan/"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Editorial diptych hero -->
+  <section class="relative overflow-hidden bg-ivory pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <Soft3DBackground client:visible variant="ivory" intensity={0.75} />
+    <div class="container-editorial relative">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="max-w-3xl">
+        <span class="eyebrow">Fat &amp; Stiffness</span>
+        <h1 class="mt-4 font-serif text-display-xl text-botanical-deep">
+          Fatty Liver &amp; Fibrosis Scan in Mohali
+        </h1>
+        <p class="mt-4 text-[16.5px] leading-[1.75] text-charcoal-soft">
+          Understanding both fat accumulation (steatosis) and tissue elasticity (fibrosis) helps doctors evaluate liver health calmly and decide sensible follow-up steps.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <MagneticButton client:visible dataOpenAppointment={true} dataTopic="Fatty Liver & Fibrosis Scan" className="btn-primary">
+            Book Scan Enquiry
+            <ArrowUpRight className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+          </MagneticButton>
+          <a href={withBase('/fibroscan-procedure/')} class="btn-outline">
+            Preparation &amp; Procedure
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <article class="editorial-lift overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+          <div class="aspect-[16/10] overflow-hidden">
+            <ResponsivePicture
+              imageKey="fatty-liver"
+              alt="Illustration of fatty liver steatosis showing golden lipid droplets"
+              priority={true}
+              sizes="(max-width: 768px) 100vw, 620px"
+              imgClass="h-full w-full object-cover"
+            />
+          </div>
+          <div class="p-7">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-deep">CAP · Steatosis</span>
+            <h2 class="mt-1.5 font-serif text-[1.9rem] text-botanical-deep">Fatty Liver Assessment</h2>
+            <p class="mt-2.5 text-[15px] leading-[1.72] text-charcoal-soft">
+              Controlled Attenuation Parameter evaluates ultrasound attenuation to help doctors assess excess fat droplets inside liver cells alongside metabolic risk factors.
+            </p>
+          </div>
+        </article>
+
+        <article class="editorial-lift overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+          <div class="aspect-[16/10] overflow-hidden">
+            <ResponsivePicture
+              imageKey="fibrosis-tissue"
+              alt="Illustration comparing smooth healthy liver tissue and structured fibrotic webbing"
+              priority={true}
+              sizes="(max-width: 768px) 100vw, 620px"
+              imgClass="h-full w-full object-cover"
+            />
+          </div>
+          <div class="p-7">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-deep">VCTE · Elasticity</span>
+            <h2 class="mt-1.5 font-serif text-[1.9rem] text-botanical-deep">Liver Fibrosis &amp; Cirrhosis</h2>
+            <p class="mt-2.5 text-[15px] leading-[1.72] text-charcoal-soft">
+              Vibration-Controlled Transient Elastography gauges liver stiffness to support early detection and ongoing monitoring of scarring or advanced cirrhosis.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive wave concept visualizer -->
+  <section class="bg-sage/60 py-20 lg:py-24">
+    <div class="container-editorial grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5 space-y-5" data-reveal>
+        <span class="eyebrow">How It Works</span>
+        <h2 class="font-serif text-display-md text-botanical-deep">
+          Why Doctors Look at Both Together
+        </h2>
+        <p class="text-[15.5px] leading-[1.75] text-charcoal-soft">
+          Fatty change alone does not show whether scarring is present. Measuring CAP and liver stiffness in one calm visit gives physicians broader clinical context.
+        </p>
+        <ul class="space-y-3 pt-2 text-[14.5px] text-charcoal-soft">
+          {[
+            'Fatty liver noticed on routine abdominal ultrasound',
+            'Persistently elevated liver enzymes (LFTs)',
+            'Obesity, metabolic risk, or alcohol-related stress',
+            'Follow-up monitoring for chronic hepatitis B or C',
+          ].map((item) => (
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-botanical" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <a href={withBase('/fibroscan-test-in-mohali/')} class="inline-flex items-center gap-2 pt-2 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-botanical hover:text-champagne-deep">
+          Book Liver Elastography in Mohali
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <ElastographyVisualizer client:visible />
+      </div>
+    </div>
+  </section>
+</MainLayout>

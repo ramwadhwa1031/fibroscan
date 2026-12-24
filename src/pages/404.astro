@@ -1,0 +1,35 @@
+---
+import { ArrowLeft, Phone } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import { BUSINESS } from '@/data/business';
+import { withBase } from '@/utils/url';
+---
+
+<MainLayout
+  title="Page Not Found | Tricity Fibroscan Diagnostic"
+  description="The requested page could not be found. Return to Tricity Fibroscan Diagnostic Mohali."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="bg-ivory py-28 lg:py-36">
+    <div class="container-narrow text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-deep">Error 404</p>
+      <h1 class="mt-4 font-serif text-display-xl text-botanical-deep">
+        We couldn’t find that page.
+      </h1>
+      <p class="mx-auto mt-4 max-w-md text-[16px] leading-relaxed text-charcoal-soft">
+        The link may have moved or been mistyped. Return home or call our Mohali centre directly for assistance.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href={withBase('/')} class="btn-primary">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to Homepage
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn-outline">
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          Call {BUSINESS.phoneShort}
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

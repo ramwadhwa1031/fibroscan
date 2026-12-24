@@ -1,0 +1,122 @@
+---
+import { ArrowUpRight, Check } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import ResponsivePicture from '@/components/UI/ResponsivePicture.astro';
+import { MagneticButton } from '@/components/Motion/MagneticButton';
+import { BUSINESS } from '@/data/business';
+import { withBase } from '@/utils/url';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Our Equipment', path: '/our-equipment/' },
+];
+---
+
+<MainLayout
+  title="FibroScan mini+ 430 | Tricity Fibroscan Diagnostic Mohali"
+  description="Detailed Echosens FibroScan mini+ 430 specifications, technical parameters, VCTE & CAP assessment, and centre photos at Tricity Fibroscan Diagnostic, Phase 11, Mohali."
+  canonicalPath="/our-equipment/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-botanical text-ivory-light pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <div class="container-editorial">
+      <Breadcrumbs items={breadcrumbs} variant="light" />
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <span class="eyebrow-light">Echosens System</span>
+          <h1 class="mt-4 font-serif text-display-xl text-ivory-light">
+            {BUSINESS.equipment.model}
+          </h1>
+          <p class="mt-4 text-[16px] leading-[1.75] text-ivory/82">
+            VCTE™ liver fibrosis &amp; cirrhosis assessment with CAP™ steatosis assessment on the mini+ 430 — battery operated, lightweight, and adaptable across body morphologies.
+          </p>
+          <div class="mt-8">
+            <MagneticButton client:visible dataOpenAppointment={true} className="btn-champagne">
+              Book Appointment
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex justify-center">
+          <img
+            src={withBase('/images/device-cutout.webp')}
+            alt="Echosens FibroScan mini+ 430 device"
+            width={517}
+            height={363}
+            loading="eager"
+            class="w-full max-w-[540px] object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.45)]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Parameters + Brochure Visual -->
+  <section class="bg-ivory py-20 lg:py-24">
+    <div class="container-editorial grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7 space-y-8">
+        <div>
+          <span class="eyebrow">Technical Parameters</span>
+          <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+            FibroScan mini 430 / mini+ 430
+          </h2>
+          <dl class="mt-6 divide-y divide-botanical/14 border-y border-botanical/14">
+            {BUSINESS.equipment.specs.map((spec) => (
+              <div class="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline">
+                <dt class="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-botanical/80 sm:col-span-4">
+                  {spec.label}
+                </dt>
+                <dd class="font-serif text-[1.28rem] text-botanical-deep sm:col-span-8">
+                  {spec.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-[1.65rem] text-botanical-deep">Key System Benefits</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {BUSINESS.equipment.brochureHighlights.map((item) => (
+              <p class="flex items-start gap-2.5 text-[14.5px] text-charcoal-soft">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-champagne-deep" aria-hidden="true" />
+                <span>{item}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <div class="rounded-[1.5rem] border border-botanical/14 bg-ivory-light p-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne-deep">Options</p>
+          <p class="mt-2 text-[15px] text-botanical-deep font-medium">
+            {BUSINESS.equipment.options.join(' · ')}
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="editorial-lift overflow-hidden rounded-[2rem] border border-botanical/14 bg-white p-3 shadow-editorial">
+          <ResponsivePicture
+            imageKey="ref-brochure"
+            alt="Echosens FibroScan mini 430 and mini+ 430 specification sheet"
+            sizes="(max-width: 1024px) 100vw, 460px"
+            imgClass="h-auto w-full rounded-[1.4rem] object-contain"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real centre photos -->
+  <section class="bg-sage/55 py-20">
+    <div class="container-editorial grid gap-6 md:grid-cols-2">
+      <div class="editorial-lift overflow-hidden rounded-[1.75rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+        <img src={withBase('/images/centre-device.webp')} alt="FibroScan mini+ 430 unit on trolley" class="aspect-[16/10] w-full object-cover" />
+      </div>
+      <div class="editorial-lift overflow-hidden rounded-[1.75rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+        <img src={withBase('/images/centre-suite.webp')} alt="FibroScan examination area in Phase 11 Mohali" class="aspect-[16/10] w-full object-cover" />
+      </div>
+    </div>
+  </section>
+</MainLayout>

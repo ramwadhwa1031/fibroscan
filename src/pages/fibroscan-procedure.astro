@@ -1,0 +1,207 @@
+---
+import { ArrowUpRight, Check, Phone } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import { ProcedureStepper } from '@/components/Motion/ProcedureStepper';
+import { FAQAccordion } from '@/components/FAQ/FAQAccordion';
+import { Soft3DBackground } from '@/components/Motion/Soft3DBackground';
+import { MagneticButton } from '@/components/Motion/MagneticButton';
+import { BUSINESS } from '@/data/business';
+import { FAQS } from '@/data/faqs';
+import { IMAGE_MANIFEST, type ImageKey } from '@/data/image-manifest';
+import { withBase } from '@/utils/url';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Procedure & FAQs', path: '/fibroscan-procedure/' },
+];
+
+function resolveStep(key: ImageKey) {
+  const asset = IMAGE_MANIFEST[key];
+  return {
+    avifSrcSet: asset.widths.map((w) => `${withBase(`${asset.basePath}-${w}.avif`)} ${w}w`).join(', '),
+    webpSrcSet: asset.widths.map((w) => `${withBase(`${asset.basePath}-${w}.webp`)} ${w}w`).join(', '),
+    fallbackSrc: `${asset.basePath}-${asset.widths[asset.widths.length - 1]}.webp`,
+  };
+}
+
+function resolveStaticStep(pathStr: string) {
+  return {
+    avifSrcSet: '',
+    webpSrcSet: withBase(pathStr),
+    fallbackSrc: pathStr,
+  };
+}
+
+// Relevant FibroScan examination & preparation images on every stage
+const steps = [
+  {
+    number: '01',
+    title: 'Prepare',
+    subtitle: 'Follow fasting guidance shared when booking.',
+    description:
+      'Because recent meals can temporarily affect liver stiffness values, please follow the fasting instructions confirmed by the centre when scheduling your slot.',
+    note: 'Wear loose clothing for easy access to the right rib cage.',
+    alt: 'FibroScan preparation checklist showing fasting guidance, loose clothing, and prior reports',
+    ...resolveStaticStep('/images/step-01-prepare.webp'),
+  },
+  {
+    number: '02',
+    title: 'Position',
+    subtitle: 'Lie comfortably on the examination couch.',
+    description:
+      'Rest on your back with your right arm raised gently beside your head. This widens the space between the right ribs so the probe can assess the liver smoothly.',
+    note: 'Supine examination positioning with no sedation required.',
+    alt: 'Supine patient positioning during a non-invasive FibroScan liver examination',
+    ...resolveStep('ref-supine-exam'),
+  },
+  {
+    number: '03',
+    title: 'Scan',
+    subtitle: 'Handheld probe rests lightly over the liver.',
+    description:
+      'A small amount of gel is applied to the skin surface. The external probe takes quick readings through gentle tapping pulses—no needles, surgery, or radiation.',
+    note: 'Illustrative example — on-screen numbers shown are not patient records.',
+    alt: 'Clinician holding a FibroScan probe against the right side beside the portable screen',
+    ...resolveStep('ref-mini-exam'),
+  },
+  {
+    number: '04',
+    title: 'Results',
+    subtitle: 'Measurements documented for doctor review.',
+    description:
+      'Recorded stiffness (VCTE) and fat (CAP) findings are prepared immediately so your physician can review them alongside blood tests and clinical history.',
+    note: 'Bring prior liver blood tests or ultrasound reports if available.',
+    alt: 'Illustrative FibroScan assessment summary ready for physician review',
+    ...resolveStaticStep('/images/step-04-results.webp'),
+  },
+];
+---
+
+<MainLayout
+  title="FibroScan Preparation, Procedure & FAQs | Tricity Fibroscan Diagnostic"
+  description="Step-by-step FibroScan preparation and procedure guide with relevant examination photographs and answers to common patient questions in Mohali."
+  canonicalPath="/fibroscan-procedure/"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Hero with real FibroScan examination photos side-by-side -->
+  <section class="relative overflow-hidden bg-sage/55 pb-16 pt-12 lg:pb-24 lg:pt-16">
+    <Soft3DBackground client:visible variant="sage" intensity={0.75} />
+    <div class="container-editorial relative">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <span class="eyebrow">Step-by-Step Visit</span>
+          <h1 class="mt-4 font-serif text-display-xl text-botanical-deep">
+            FibroScan Preparation, Procedure &amp; FAQs
+          </h1>
+          <p class="mt-4 text-[16px] leading-[1.74] text-charcoal-soft">
+            A calm, external ultrasound-based examination with no needles, sedation, or recovery time. See what happens at each step before your visit in Phase 11, Mohali.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <MagneticButton client:visible dataOpenAppointment={true} className="btn-primary">
+              Book Appointment
+              <ArrowUpRight className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+            </MagneticButton>
+            <a href={BUSINESS.phoneHref} class="btn-outline">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {BUSINESS.phoneShort}
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div class="editorial-lift overflow-hidden rounded-[1.75rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+            <img
+              src={withBase('/images/gallery/ref-mini-exam-768.webp')}
+              alt="FibroScan handheld probe placed gently over the right side during assessment"
+              width={768}
+              height={1024}
+              loading="eager"
+              class="aspect-[4/5] h-full w-full object-cover object-top"
+            />
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="editorial-lift overflow-hidden rounded-[1.75rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+              <img
+                src={withBase('/images/centre-device.webp')}
+                alt="FibroScan mini+ 430 installed at our Phase 11, Mohali centre"
+                width={1280}
+                height={720}
+                loading="eager"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div class="editorial-lift overflow-hidden rounded-[1.75rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+              <img
+                src={withBase('/images/centre-suite.webp')}
+                alt="FibroScan examination setup and trolley at Tricity Fibroscan Diagnostic"
+                width={1280}
+                height={960}
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 4-stage procedure stepper with relevant FibroScan imagery -->
+  <section class="bg-ivory py-20 lg:py-24">
+    <div class="container-editorial">
+      <div class="mb-12 max-w-2xl" data-reveal>
+        <span class="eyebrow">Four Stages</span>
+        <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+          Inside a FibroScan Examination
+        </h2>
+      </div>
+      <ProcedureStepper client:load steps={steps} />
+    </div>
+  </section>
+
+  <!-- Quick visual checklist -->
+  <section class="bg-stone/50 py-16 lg:py-20">
+    <div class="container-editorial">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5" data-reveal>
+          <span class="eyebrow">Visit Checklist</span>
+          <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+            Helpful Tips Before You Arrive
+          </h2>
+          <p class="mt-3 text-[15px] leading-relaxed text-charcoal-soft">
+            Our centre is located at {BUSINESS.address.line1}, {BUSINESS.address.displayCity}.
+          </p>
+        </div>
+
+        <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-reveal>
+          {[
+            'Follow fasting guidance shared during slot confirmation.',
+            'Wear comfortable, loose clothing for right rib-cage access.',
+            'Bring prior liver blood tests or ultrasound reports if available.',
+            'Tell staff about implanted devices, pregnancy, or abdominal pain.',
+          ].map((tip) => (
+            <li class="flex items-start gap-3 rounded-[1.5rem] border border-botanical/14 bg-ivory-light p-5 text-[14.5px] leading-relaxed text-charcoal-soft">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-champagne-deep" aria-hidden="true" />
+              <span>{tip}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full FAQ accordion -->
+  <section class="bg-ivory-light py-20 lg:py-24">
+    <div class="container-narrow">
+      <div class="mb-10 text-center" data-reveal>
+        <span class="eyebrow justify-center">FAQs</span>
+        <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+          Frequently Asked Questions
+        </h2>
+      </div>
+      <FAQAccordion client:visible items={FAQS} showFilters={true} defaultOpenFirst={true} />
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,247 @@
+/* App-like View Transitions & Editorial Motion System */
+
+@keyframes editorial-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes editorial-page-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes hero-mask-reveal {
+  from {
+    clip-path: inset(100% 0 0 0 round 1.75rem);
+    opacity: 0.4;
+    transform: scale(1.045);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.75rem);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes acoustic-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+/* Astro ClientRouter & native View Transitions — crisp botanical glide, zero white flash! */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(main-stage) {
+  animation: editorial-page-exit 280ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(main-stage) {
+  animation: editorial-page-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+
+/* Keep persistent chrome rock-solid during route changes */
+::view-transition-group(site-header),
+::view-transition-group(mobile-bar),
+::view-transition-group(scroll-progress) {
+  animation: none;
+  z-index: 100;
+}
+
+/* Parallax depth layer performance hint */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Tactile 3D editorial card hover elevation */
+.editorial-lift {
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+}
+
+.editorial-lift:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 34px 72px -26px rgba(29, 52, 44, 0.24);
+  border-color: rgba(214, 154, 88, 0.45);
+}
+
+/* Smooth seamless infinite marquee ribbons (GPU-composited translate3d) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Instant repeat-visit splash suppression so zero flash occurs on mobile or desktop */
+html.tfd-splash-seen .tfd-splash-overlay,
+html.tfd-splash-done .tfd-splash-overlay {
+  display: none !important;
+}
+
+/* Slow ambient architectural rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 36s linear infinite;
+}
+
+/* CSS-only progressive entrance for elements visible above the fold */
+.animate-hero-line {
+  animation: hero-fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 60ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 130ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 200ms;
+}
+
+.animate-hero-delay-4 {
+  animation-delay: 280ms;
+}
+
+.animate-hero-mask {
+  animation: hero-mask-reveal 880ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.animate-ambient-float {
+  animation: ambient-float 9s ease-in-out infinite;
+}
+
+.animate-acoustic-ring {
+  animation: acoustic-pulse 3.6s ease-out infinite;
+}
+
+/* Scroll-reveal progressive utility (default visible if JS disabled!) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.js-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js-ready [data-reveal='mask'] {
+  opacity: 0.2;
+  transform: scale(1.03);
+  clip-path: inset(8% 0 0 0 round 1.5rem);
+  transition:
+    clip-path 860ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready [data-reveal='mask'].is-revealed {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0 0 0 0 round 1.5rem);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js-ready [data-reveal],
+  .js-ready [data-reveal='mask'] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  ::view-transition-old(main-stage),
+  ::view-transition-new(main-stage) {
+    animation: none !important;
+  }
+}

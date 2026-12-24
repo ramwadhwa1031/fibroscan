@@ -1,0 +1,140 @@
+---
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import BrandWordmark from '@/components/Brand/BrandWordmark.astro';
+import { BUSINESS, buildWhatsAppUrl } from '@/data/business';
+import { withBase } from '@/utils/url';
+---
+
+<footer class="relative overflow-hidden bg-botanical-deep text-ivory-light">
+  <!-- Full-bleed relevant botanical + liver visual background -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <img
+      src={withBase('/images/illustrations/arch-botanical-bg-1344.webp')}
+      alt=""
+      width={1344}
+      height={756}
+      loading="lazy"
+      class="h-full w-full object-cover object-right opacity-38"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(125deg, rgba(25,46,38,0.95) 0%, rgba(41,72,61,0.84) 55%, rgba(25,46,38,0.94) 100%);"
+    ></div>
+    <!-- Subtle sculptural liver crest watermark on right -->
+    <img
+      src={withBase('/images/liver-3d-plate.webp')}
+      alt=""
+      width={563}
+      height={397}
+      loading="lazy"
+      class="absolute -right-12 bottom-6 hidden w-[360px] opacity-[0.14] lg:block xl:w-[420px]"
+      style="filter: saturate(0.7) contrast(1.05);"
+    />
+    <!-- Hairline acoustic arc ornament -->
+    <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full border border-champagne/20"></div>
+    <div class="absolute -left-16 -top-16 h-64 w-64 rounded-full border border-ivory/10"></div>
+  </div>
+
+  <div class="container-editorial relative py-16 lg:py-20">
+    <!-- Top statement row (no Phase 11 eyebrow) -->
+    <div class="grid gap-8 pb-12 lg:grid-cols-12 lg:items-end border-b border-ivory/18">
+      <div class="lg:col-span-7">
+        <span class="eyebrow-light">Tricity Liver Care</span>
+        <h2 class="mt-4 max-w-2xl font-serif text-display-md text-ivory-light">
+          Non-invasive liver assessment across Mohali and the Tricity.
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+        <button type="button" data-open-appointment class="btn-champagne">
+          Book Appointment
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <a
+          href={buildWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline-light"
+        >
+          <MessageCircle className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Main footer columns -->
+    <div class="grid gap-10 py-12 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-4">
+        <a href={withBase('/')} class="inline-block" aria-label={BUSINESS.name}>
+          <BrandWordmark variant="light" />
+        </a>
+        <div class="space-y-3 pt-1 text-[14.5px] text-ivory/85">
+          <p class="flex items-start gap-2.5 max-w-md">
+            <MapPin className="mt-1 h-4 w-4 shrink-0 text-champagne" aria-hidden="true" />
+            <span>{BUSINESS.address.full}</span>
+          </p>
+          <p class="flex items-center gap-2.5">
+            <Phone className="h-4 w-4 shrink-0 text-champagne" aria-hidden="true" />
+            <a href={BUSINESS.phoneHref} class="font-semibold text-ivory-light transition hover:text-champagne-light">
+              {BUSINESS.phoneDisplay}
+            </a>
+          </p>
+          <p class="flex items-center gap-2.5">
+            <MessageCircle className="h-4 w-4 shrink-0 text-champagne" aria-hidden="true" />
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" class="transition hover:text-champagne-light">
+              WhatsApp Enquiry Desk
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 grid grid-cols-2 gap-8 sm:grid-cols-3 text-[14.5px]">
+        <div>
+          <h3 class="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-light">Explore</h3>
+          <ul class="mt-4 space-y-2.5 text-ivory/82">
+            <li><a href={withBase('/')} class="transition hover:text-champagne-light">Home</a></li>
+            <li><a href={withBase('/fibroscan-test-in-mohali/')} class="transition hover:text-champagne-light">FibroScan Test in Mohali</a></li>
+            <li><a href={withBase('/fatty-liver-fibroscan/')} class="transition hover:text-champagne-light">Fatty Liver &amp; Fibrosis</a></li>
+            <li><a href={withBase('/fibroscan-procedure/')} class="transition hover:text-champagne-light">Procedure &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-light">Information</h3>
+          <ul class="mt-4 space-y-2.5 text-ivory/82">
+            <li><a href={withBase('/contact/')} class="transition hover:text-champagne-light">Contact &amp; Map</a></li>
+            <li><a href={withBase('/privacy-policy/')} class="transition hover:text-champagne-light">Privacy Policy</a></li>
+            <li><a href={withBase('/medical-disclaimer/')} class="transition hover:text-champagne-light">Medical Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-light">Serving</h3>
+          <p class="mt-4 leading-relaxed text-ivory/78">
+            Mohali, Chandigarh, Zirakpur, Kharar, and Panchkula.
+          </p>
+          <a
+            href={BUSINESS.address.mapsQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-champagne-light hover:underline"
+          >
+            Directions ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-ivory/15 pt-7 text-[12.5px] text-ivory/72 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
+      <p>
+        Design and developed by{' '}
+        <a
+          href="https://www.1roofads.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-champagne-light underline decoration-champagne/40 underline-offset-4 transition hover:text-ivory-light hover:decoration-champagne-light"
+        >
+          1Roof Ads — www.1Roofads.com
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,583 @@
+---
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  BatteryCharging,
+  Clock,
+  Feather,
+  HeartHandshake,
+  MapPin,
+  MessageCircle,
+  Monitor,
+  Phone,
+  ShieldCheck,
+  ShieldPlus,
+  Stethoscope,
+  Syringe,
+  Target,
+  Users,
+} from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import ResponsivePicture from '@/components/UI/ResponsivePicture.astro';
+import { HeroSlider } from '@/components/Hero/HeroSlider';
+import { Liver3DSection } from '@/components/Motion/Liver3DSection';
+import { Soft3DBackground } from '@/components/Motion/Soft3DBackground';
+import { BenefitsVisual } from '@/components/Motion/BenefitsVisual';
+import { TiltCard } from '@/components/Motion/TiltCard';
+import { MagneticButton } from '@/components/Motion/MagneticButton';
+import { FAQAccordion } from '@/components/FAQ/FAQAccordion';
+import { BUSINESS, buildWhatsAppUrl } from '@/data/business';
+import { FAQS } from '@/data/faqs';
+import { withBase } from '@/utils/url';
+
+const homeFaqs = FAQS.slice(0, 5);
+
+const benefitCards = [
+  {
+    Icon: ShieldCheck,
+    title: 'Non-invasive Assessment',
+    body: 'External scan with no needles or surgery.',
+  },
+  {
+    Icon: Target,
+    title: 'Precise & Reproducible',
+    body: 'Standardized stiffness and liver fat platform.',
+  },
+  {
+    Icon: Clock,
+    title: 'Quick & Efficient',
+    body: 'Fast measurements, immediate documentation.',
+  },
+  {
+    Icon: ShieldPlus,
+    title: 'Monitors Progression',
+    body: 'Helps track liver health changes over time.',
+  },
+  {
+    Icon: Syringe,
+    title: 'Mitigates Biopsies',
+    body: 'Reduces need for invasive testing when suitable.',
+  },
+  {
+    Icon: Stethoscope,
+    title: 'Refines Care Pathways',
+    body: 'Supports referrals, trials & therapy review.',
+  },
+];
+
+const machineCards = [
+  {
+    Icon: Activity,
+    title: 'Stiffness Assessment',
+    body: 'Measure liver stiffness with VCTE.',
+  },
+  {
+    Icon: HeartHandshake,
+    title: 'Fat Assessment',
+    body: 'Evaluate liver fat with CAP (mini+ 430).',
+  },
+  {
+    Icon: Monitor,
+    title: 'Display',
+    body: '12.1-inch touchscreen for easy operation.',
+  },
+  {
+    Icon: Target,
+    title: 'Dimensions',
+    body: '27 × 40 × 9.5 cm compact housing.',
+  },
+  {
+    Icon: Feather,
+    title: 'Weight',
+    body: 'About 6 kg including accessories.',
+  },
+  {
+    Icon: BatteryCharging,
+    title: 'Power',
+    body: 'Battery operated · 100–240 V.',
+  },
+];
+
+const machineTrust = [
+  { Icon: ShieldCheck, title: 'Safe & Non-Invasive', sub: 'No needles, no pain' },
+  { Icon: Clock, title: 'Quick Results', sub: 'Fast outpatient visit' },
+  { Icon: Target, title: 'VCTE & CAP', sub: 'Standardized platform' },
+  { Icon: Users, title: 'Better Patient Care', sub: 'For informed follow-up' },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Prepare',
+    text: 'Follow fasting guidance shared when booking.',
+    image: '/images/step-01-prepare.webp',
+    alt: 'FibroScan preparation checklist showing fasting guidance, loose clothing, and prior reports',
+  },
+  {
+    num: '02',
+    title: 'Position',
+    text: 'Lie comfortably with your right arm raised.',
+    image: '/images/gallery/ref-supine-exam-768.webp',
+    alt: 'Supine examination positioning for a FibroScan test',
+  },
+  {
+    num: '03',
+    title: 'Scan',
+    text: 'External probe rests gently over the liver.',
+    image: '/images/gallery/ref-mini-exam-768.webp',
+    alt: 'Handheld FibroScan probe applied gently against the right side',
+  },
+  {
+    num: '04',
+    title: 'Results',
+    text: 'Findings recorded for review with your doctor.',
+    image: '/images/step-04-results.webp',
+    alt: 'Illustrative FibroScan assessment summary ready for doctor review',
+  },
+];
+---
+
+<MainLayout
+  title="FibroScan in Mohali | Phase 11 | Tricity Fibroscan Diagnostic"
+  description="FibroScan test in Mohali at Ground Floor, near Khullar Dental, Phase 11, Tarf Kumbra. Non-invasive liver stiffness and fatty liver assessment. Call +91 84276 43831."
+  canonicalPath="/"
+  includeServiceSchema={true}
+>
+  <!-- 1. THREE-SLIDE CINEMATIC LAYERED HERO -->
+  <HeroSlider client:load />
+
+  <!-- 2. SIGNATURE STATEMENT INFINITE MARQUEE -->
+  <section class="marquee-wrap overflow-hidden border-y border-botanical/14 bg-ivory-light py-5" aria-label="Key diagnostic highlights">
+    <div class="marquee-track flex items-center" style="--marquee-duration: 28s;">
+      {[0, 1, 2, 3, 4, 5].map(() => (
+        <span class="inline-flex shrink-0 items-center whitespace-nowrap font-serif text-[1.28rem] tracking-[0.02em] text-botanical-deep sm:text-[1.6rem]">
+          <span class="px-6">NON-Invasive</span>
+          <span class="h-2 w-2 rounded-full bg-champagne" aria-hidden="true"></span>
+          <span class="px-6 italic text-botanical-soft">Precise &amp; Reliable</span>
+          <span class="h-2 w-2 rounded-full bg-champagne" aria-hidden="true"></span>
+          <span class="px-6">Accurate Diagnosis</span>
+          <span class="mx-4 h-2 w-2 rounded-full bg-botanical/30" aria-hidden="true"></span>
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. WHAT IT IS — VISUAL SPLIT (Soft 3D Background #1) -->
+  <section class="relative overflow-hidden bg-sage/55 py-20 lg:py-28">
+    <Soft3DBackground client:visible variant="sage" intensity={0.9} />
+    <div class="container-editorial relative">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div class="lg:col-span-6" data-scroll-slide="left">
+          <div data-scroll-float="18">
+            <div class="editorial-lift overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory-light p-2.5 shadow-editorial">
+              <div class="aspect-[4/3] overflow-hidden rounded-[1.45rem]">
+                <div class="h-full w-full" data-parallax="34">
+                  <ResponsivePicture
+                    imageKey="liver-anatomy"
+                    alt="Anatomical illustration of the human liver"
+                    sizes="(max-width: 1024px) 100vw, 620px"
+                    imgClass="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6" data-scroll-slide="right">
+          <span class="eyebrow">What It Is</span>
+          <h2 class="mt-4 font-serif text-display-lg text-botanical-deep">
+            Simple, External Liver Assessment
+          </h2>
+          <p class="mt-5 text-[16.5px] leading-[1.78] text-charcoal-soft sm:text-[17.5px]">
+            {BUSINESS.originalExplanation}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <MagneticButton client:visible dataOpenAppointment={true} className="btn-primary">
+              Book Appointment
+              <ArrowUpRight className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+            </MagneticButton>
+            <a href={withBase('/fibroscan-test-in-mohali/')} class="btn-outline">
+              Learn More
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PINNED REAL WEBGL 3D SECTION — "Inside your liver" -->
+  <Liver3DSection client:load />
+
+  <!-- 5. WHO MAY NEED IT — IMAGE DIPTYCH + TILT GRID (Soft 3D Background #2) -->
+  <section class="relative overflow-hidden bg-ivory py-20 lg:py-28">
+    <Soft3DBackground client:visible variant="ivory" intensity={0.85} />
+    <div class="container-editorial relative">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5 space-y-6" data-scroll-slide="left">
+          <div>
+            <span class="eyebrow">Who May Need It</span>
+            <h2 class="mt-3 font-serif text-display-md text-botanical-deep">
+              When Doctors Consider FibroScan
+            </h2>
+            <p class="mt-2.5 text-[15px] text-charcoal-muted">
+              A doctor decides suitability for your health needs.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div data-scroll-float="14">
+              <div class="overflow-hidden rounded-[1.5rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+                <div class="aspect-[4/5]">
+                  <ResponsivePicture
+                    imageKey="fatty-liver"
+                    alt="Illustration of fatty liver steatosis assessment"
+                    sizes="280px"
+                    imgClass="h-full w-full object-cover"
+                  />
+                </div>
+                <p class="px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical-deep">
+                  Fatty Liver
+                </p>
+              </div>
+            </div>
+            <div class="mt-7" data-scroll-float="-14">
+              <div class="overflow-hidden rounded-[1.5rem] border border-botanical/14 bg-ivory-light shadow-editorial">
+                <div class="aspect-[4/5]">
+                  <ResponsivePicture
+                    imageKey="fibrosis-tissue"
+                    alt="Illustration comparing healthy liver tissue and fibrosis"
+                    sizes="280px"
+                    imgClass="h-full w-full object-cover"
+                  />
+                </div>
+                <p class="px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-botanical-deep">
+                  Fibrosis
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-scroll-slide="right">
+          {BUSINESS.conditionsList.map((item, idx) => (
+            <TiltCard client:visible className="rounded-[1.5rem] border border-botanical/14 bg-ivory-light/92 p-5 shadow-editorial backdrop-blur-sm">
+              <span class="font-serif text-[1.45rem] text-champagne-deep">0{idx + 1}</span>
+              <h3 class="mt-1.5 font-serif text-[1.35rem] leading-snug text-botanical-deep">
+                {item.name}
+              </h3>
+              <p class="mt-1 text-[14px] leading-relaxed text-charcoal-soft">{item.note}</p>
+            </TiltCard>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BENEFITS — SCREENSHOT 1 DESIGN (6 ICON CARDS + LIVE RIPPLING FIBROSCAN CARD) -->
+  <section class="relative overflow-hidden bg-[#F4F0E7] py-20 lg:py-28">
+    <!-- Subtle top-right & bottom flowing botanical-champagne wave curves -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden leading-none" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" className="block h-[56px] w-full sm:h-[82px]" preserveAspectRatio="none">
+        <path
+          d="M0 18 C 340 120, 760 112, 1140 50 C 1280 26, 1380 18, 1440 24 L 1440 120 L 0 120 Z"
+          fill="#29483D"
+          fillOpacity="0.10"
+        />
+        <path
+          d="M0 64 C 380 118, 860 96, 1440 34"
+          fill="none"
+          stroke="#D69A58"
+          strokeWidth="2"
+          strokeOpacity="0.55"
+        />
+      </svg>
+    </div>
+
+    <div class="container-editorial relative">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <!-- Left: Title + 3x2 rounded icon cards -->
+        <div class="lg:col-span-6 space-y-6" data-scroll-slide="left">
+          <div>
+            <span class="eyebrow">Benefits</span>
+            <h2 class="mt-3 font-serif text-display-lg text-[#173227]">
+              Clarity That Supports Better Follow-Up
+            </h2>
+            <p class="mt-3 text-[15.5px] leading-[1.68] text-charcoal-soft">
+              FibroScan provides non-invasive liver insights, helping doctors guide ongoing care.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {benefitCards.map(({ Icon, title, body }, idx) => (
+              <article
+                class="group editorial-lift flex flex-col justify-between rounded-[1.35rem] border border-[#29483D]/12 bg-[#FAF7F1] p-4 shadow-[0_14px_34px_-22px_rgba(29,52,44,0.22)]"
+                data-reveal
+                data-reveal-delay={String(idx * 55)}
+              >
+                <div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCE6D4] text-[#29483D] transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <h3 class="font-sans text-[13.5px] font-bold leading-snug text-[#173227]">
+                      {title}
+                    </h3>
+                  </div>
+                  <p class="mt-3 text-[12.5px] leading-[1.52] text-charcoal-soft">{body}</p>
+                </div>
+                <span class="mt-3.5 mx-auto block h-[2px] w-10 rounded-full bg-[#D69A58]/70 transition-all duration-300 group-hover:w-16" aria-hidden="true" />
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: Animated FibroScan probe + rippling shear waves + glowing liver card -->
+        <div class="lg:col-span-6" data-scroll-slide="right">
+          <div data-scroll-float="20">
+            <BenefitsVisual client:visible />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR MACHINE — SCREENSHOT 2 DESIGN (2x3 SPEC CARDS + DOUBLE FRAME + TRUST BAR) -->
+  <section class="relative overflow-hidden bg-[#F5F0E6] py-20 lg:py-28">
+    <!-- Faint architectural wave corners & subtle top-right liver watermark -->
+    <div class="pointer-events-none absolute -right-12 top-4 hidden w-[260px] opacity-[0.09] lg:block" aria-hidden="true">
+      <img
+        src={withBase('/images/liver-3d-plate.webp')}
+        alt=""
+        width={563}
+        height={397}
+        loading="lazy"
+        class="w-full object-contain"
+        style="filter: grayscale(0.4);"
+      />
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden leading-none" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" className="block h-[54px] w-full sm:h-[78px]" preserveAspectRatio="none">
+        <path
+          d="M0 44 C 240 118, 620 112, 980 58 C 1220 22, 1360 12, 1440 28 L 1440 120 L 0 120 Z"
+          fill="#29483D"
+          fillOpacity="0.92"
+        />
+        <path
+          d="M0 30 C 260 106, 650 102, 1010 46 C 1240 10, 1365 6, 1440 18"
+          fill="none"
+          stroke="#D69A58"
+          strokeWidth="2.5"
+        />
+      </svg>
+    </div>
+
+    <div class="container-editorial relative pb-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <!-- Left: Heading + 2x3 spec cards -->
+        <div class="lg:col-span-5" data-scroll-slide="left">
+          <span class="eyebrow">Our Machine</span>
+          <h2 class="mt-3 font-serif text-display-md text-[#173227]">
+            {BUSINESS.equipment.model}
+          </h2>
+          <p class="mt-3 text-[15px] leading-[1.68] text-charcoal-soft">
+            Installed at our Phase 11, Mohali centre for non-invasive liver stiffness and fat assessment.
+          </p>
+
+          <div class="mt-7 grid gap-3.5 sm:grid-cols-2">
+            {machineCards.map(({ Icon, title, body }, idx) => (
+              <article
+                class="group editorial-lift flex items-start gap-3 rounded-[1.25rem] border border-[#29483D]/12 bg-[#FAF7F1] p-4 shadow-[0_12px_28px_-20px_rgba(29,52,44,0.2)]"
+                data-reveal
+                data-reveal-delay={String(idx * 50)}
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCE6D4] text-[#29483D] transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 class="font-sans text-[13.5px] font-bold leading-snug text-[#173227]">{title}</h3>
+                  <p class="mt-0.5 text-[12.5px] leading-[1.45] text-charcoal-soft">{body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <a href={withBase('/our-equipment/')} class="mt-6 inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#29483D] hover:text-champagne-deep">
+            Full Brochure Parameters
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <!-- Right: Signature dark-botanical framed double-photo showcase (real photos!) -->
+        <div class="lg:col-span-7" data-scroll-slide="right">
+          <div data-scroll-float="18">
+            <div class="grid grid-cols-1 gap-3 rounded-[2.25rem] bg-[#193329] p-3 shadow-editorial-lg sm:grid-cols-2 sm:p-3.5">
+            <div class="group overflow-hidden rounded-[1.6rem] bg-[#EDE7DB]">
+              <img
+                src={withBase('/images/centre-device.webp')}
+                alt="FibroScan mini+ 430 machine at Tricity Fibroscan Diagnostic, Phase 11, Mohali"
+                width={1280}
+                height={720}
+                loading="lazy"
+                class="aspect-[4/5] h-full w-full object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-105"
+              />
+            </div>
+            <div class="group overflow-hidden rounded-[1.6rem] bg-[#EDE7DB]">
+              <img
+                src={withBase('/images/centre-suite.webp')}
+                alt="FibroScan trolley and examination setup at Phase 11, Mohali"
+                width={1280}
+                height={960}
+                loading="lazy"
+                class="aspect-[4/5] h-full w-full object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-105"
+              />
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-item trust strip -->
+      <div class="mt-12 grid grid-cols-2 gap-6 rounded-[1.5rem] border border-[#29483D]/12 bg-[#FAF7F1]/90 px-6 py-5 shadow-editorial md:grid-cols-4 md:divide-x md:divide-[#29483D]/15" data-reveal>
+        {machineTrust.map(({ Icon, title, sub }) => (
+          <div class="flex items-center gap-3.5 md:justify-center md:px-4">
+            <Icon className="h-7 w-7 shrink-0 text-[#29483D]" strokeWidth={1.6} aria-hidden="true" />
+            <div>
+              <p class="font-sans text-[13.5px] font-bold leading-snug text-[#173227]">{title}</p>
+              <p class="text-[12px] text-charcoal-muted">{sub}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOUR STEPS — IMAGE CARDS (Soft 3D Background #3) -->
+  <section class="relative overflow-hidden bg-sage py-20 lg:py-28">
+    <Soft3DBackground client:visible variant="stone" intensity={0.85} />
+    <div class="container-editorial relative">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <div>
+          <span class="eyebrow">How It Works</span>
+          <h2 class="mt-3 font-serif text-display-md text-botanical-deep">Four Calm Steps</h2>
+        </div>
+        <a href={withBase('/fibroscan-procedure/')} class="btn-outline self-start sm:self-auto">
+          Full Procedure Guide
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, idx) => (
+          <div data-scroll-float={idx % 2 === 0 ? '14' : '-14'}>
+            <article class="group editorial-lift h-full overflow-hidden rounded-[1.5rem] border border-botanical/14 bg-ivory-light shadow-editorial" data-reveal data-reveal-delay={String(idx * 70)}>
+              <div class="aspect-[4/3] overflow-hidden bg-stone/30">
+                <img
+                  src={withBase(s.image)}
+                  alt={s.alt}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  class="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
+                />
+              </div>
+              <div class="p-5">
+                <span class="font-serif text-[1.7rem] leading-none text-champagne-deep">{s.num}</span>
+                <h3 class="mt-1.5 font-serif text-[1.45rem] text-botanical-deep">{s.title}</h3>
+                <p class="mt-1.5 text-[14px] leading-relaxed text-charcoal-soft">{s.text}</p>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FIVE FAQs + VISUAL PANEL -->
+  <section class="overflow-x-clip bg-ivory py-20 lg:py-24">
+    <div class="container-editorial">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5 space-y-6" data-scroll-slide="left">
+          <div>
+            <span class="eyebrow">FAQs</span>
+            <h2 class="mt-3 font-serif text-display-md text-botanical-deep">Common Questions</h2>
+          </div>
+          <div data-scroll-float="16">
+            <div class="overflow-hidden rounded-[1.75rem] border border-botanical/14 bg-botanical-deep shadow-editorial">
+              <img
+                src={withBase('/images/faq-visual.webp')}
+                alt="Have questions before your FibroScan visit — pain-free non-invasive liver stiffness and fat assessment in Phase 11, Mohali"
+                width={1200}
+                height={900}
+                loading="lazy"
+                class="aspect-[4/3] h-full w-full object-cover"
+              />
+            </div>
+          </div>
+          <a href={withBase('/fibroscan-procedure/')} class="inline-flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-botanical hover:text-champagne-deep">
+            See Procedure &amp; All FAQs
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="lg:col-span-7" data-scroll-slide="right">
+          <FAQAccordion client:visible items={homeFaqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ADDRESS, MAP, CALL & WHATSAPP -->
+  <section class="overflow-x-clip bg-stone/45 py-20 lg:py-24">
+    <div class="container-editorial">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5 space-y-5" data-scroll-slide="left">
+          <span class="eyebrow">Visit Us</span>
+          <h2 class="font-serif text-display-md text-botanical-deep">{BUSINESS.name}</h2>
+          <p class="flex items-start gap-2.5 text-[15.5px] leading-relaxed text-charcoal-soft">
+            <MapPin className="mt-1 h-5 w-5 shrink-0 text-champagne-deep" aria-hidden="true" />
+            <span>{BUSINESS.address.full}</span>
+          </p>
+          <p class="text-[14px] text-charcoal-muted">
+            Easy access from Chandigarh, Zirakpur, Kharar, and Panchkula.
+          </p>
+
+          <div class="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap">
+            <MagneticButton client:visible dataOpenAppointment={true} className="btn-primary">
+              Book Appointment
+              <ArrowUpRight className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+            </MagneticButton>
+            <a href={BUSINESS.phoneHref} class="btn-outline">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {BUSINESS.phoneShort}
+            </a>
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-botanical/25 bg-white/55 px-6 text-[12.5px] font-semibold uppercase tracking-[0.11em] text-botanical-deep hover:bg-white/90"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 overflow-hidden rounded-[2rem] border border-botanical/14 bg-ivory shadow-editorial" data-scroll-slide="right">
+          <iframe
+            src={BUSINESS.address.mapsEmbedUrl}
+            title="Tricity Fibroscan Diagnostic map — Phase 11, Tarf Kumbra, Mohali"
+            width="100%"
+            height="340"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

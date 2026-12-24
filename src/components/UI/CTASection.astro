@@ -1,0 +1,67 @@
+---
+import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { BUSINESS, buildWhatsAppUrl } from '@/data/business';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  topic?: string;
+  surface?: 'sage' | 'ivory' | 'stone';
+}
+
+const {
+  eyebrow = 'Book in Mohali',
+  heading = 'Ready to enquire about a FibroScan appointment?',
+  body = 'Speak directly with Tricity Fibroscan Diagnostic to confirm available slots, fasting preparation guidance, centre address, and enabled measurement features.',
+  topic,
+  surface = 'sage',
+} = Astro.props;
+
+const surfaceClass =
+  surface === 'sage'
+    ? 'bg-sage-muted'
+    : surface === 'stone'
+      ? 'bg-[#E2DBCF]'
+      : 'bg-ivory';
+---
+
+<section class={`relative overflow-hidden py-20 lg:py-24 ${surfaceClass}`}>
+  <div class="container-editorial">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7" data-reveal>
+        <span class="eyebrow">{eyebrow}</span>
+        <h2 class="mt-4 max-w-2xl font-serif text-display-md text-botanical-deep">
+          {heading}
+        </h2>
+        <p class="mt-4 max-w-xl text-[15.5px] leading-[1.78] text-charcoal-soft">
+          {body}
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-5 lg:justify-end" data-reveal>
+        <button
+          type="button"
+          data-open-appointment
+          data-topic={topic}
+          class="btn-primary"
+        >
+          Book an Appointment
+          <ArrowUpRight className="h-4 w-4 text-champagne-light" aria-hidden="true" />
+        </button>
+        <a href={BUSINESS.phoneHref} class="btn-outline">
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          Call {BUSINESS.phoneShort}
+        </a>
+        <a
+          href={buildWhatsAppUrl(topic ? { message: `Enquiry regarding ${topic}` } : undefined)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-botanical/20 bg-white/55 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.11em] text-botanical-deep transition hover:bg-white/90"
+        >
+          <MessageCircle className="h-4 w-4 text-botanical" aria-hidden="true" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

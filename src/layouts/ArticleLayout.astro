@@ -1,0 +1,174 @@
+---
+import { ArrowLeft, ArrowUpRight, Clock, ShieldAlert } from 'lucide-react';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import ResponsivePicture from '@/components/UI/ResponsivePicture.astro';
+import CTASection from '@/components/UI/CTASection.astro';
+import type { Article } from '@/data/articles';
+import type { ImageKey } from '@/data/image-manifest';
+import { getRelatedArticles } from '@/data/articles';
+import { BUSINESS } from '@/data/business';
+import { withBase } from '@/utils/url';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const related = getRelatedArticles(article.relatedSlugs);
+const canonicalPath = `/health-resources/${article.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Health Resources', path: '/health-resources/' },
+  { name: article.title, path: canonicalPath },
+];
+const formattedDate = new Date(article.publishDate).toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<MainLayout
+  title={article.seoTitle}
+  description={article.metaDescription}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishDate={article.publishDate}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="grain-surface bg-ivory-light">
+    <!-- Editorial article header -->
+    <header class="border-b border-botanical/12 bg-ivory pb-14 pt-12 lg:pb-20 lg:pt-16">
+      <div class="container-narrow">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="flex flex-wrap items-center gap-3 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-champagne-deep">
+          <span>{article.category}</span>
+          <span class="h-1 w-1 rounded-full bg-champagne" aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-1.5 text-charcoal-muted">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            {article.readTime}
+          </span>
+          <span class="h-1 w-1 rounded-full bg-stone-deep" aria-hidden="true"></span>
+          <time datetime={article.publishDate} class="text-charcoal-muted">
+            {formattedDate}
+          </time>
+        </div>
+
+        <h1 class="mt-5 font-serif text-display-lg text-botanical-deep animate-hero-line">
+          {article.title}
+        </h1>
+        <p class="mt-5 max-w-2xl text-[18px] leading-[1.68] text-charcoal-soft animate-hero-line animate-hero-delay-1">
+          {article.excerpt}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3 text-[12.5px] text-charcoal-muted">
+          <span class="placeholder-chip">
+            <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+            Medical review: {BUSINESS.placeholders.medicalReviewer}
+          </span>
+        </div>
+      </div>
+
+      <div class="container-editorial mt-10 lg:mt-12">
+        <div class="mx-auto max-w-[1040px] overflow-hidden rounded-[2rem] border border-botanical/12 bg-stone/25 shadow-editorial animate-hero-mask">
+          <div class="aspect-[16/9] w-full">
+            <ResponsivePicture
+              imageKey={article.imageKey as ImageKey}
+              alt={article.imageAlt}
+              priority={true}
+              sizes="(max-width: 1024px) 100vw, 1040px"
+              imgClass="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Reading column -->
+    <div class="container-narrow py-14 lg:py-20">
+      <div class="prose-editorial">
+        {article.sections.map((section) => (
+          <section>
+            {section.heading && <h2>{section.heading}</h2>}
+            {section.paragraphs?.map((p) => (
+              <p>{p}</p>
+            ))}
+            {section.bullets && (
+              <ul>
+                {section.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+            {section.quote && <blockquote>{section.quote}</blockquote>}
+          </section>
+        ))}
+      </div>
+
+      <div class="mt-14 rounded-[1.5rem] border border-champagne/40 bg-ivory/85 p-6 text-[13.5px] leading-relaxed text-charcoal-soft">
+        <p class="font-semibold uppercase tracking-[0.14em] text-[11px] text-botanical-deep">
+          Clinical Context Notice
+        </p>
+        <p class="mt-2">
+          This article is provided strictly for general educational awareness and does not replace personalised medical consultation, diagnosis, or treatment. Always discuss your symptoms and test results with a qualified physician.
+        </p>
+      </div>
+
+      <div class="mt-10 flex items-center justify-between border-t border-botanical/14 pt-8">
+        <a
+          href={withBase('/health-resources/')}
+          class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-botanical-deep transition hover:text-champagne-deep"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          All Health Resources
+        </a>
+        <button type="button" data-open-appointment data-topic={article.title} class="btn-outline">
+          Enquire Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Related articles -->
+    {related.length > 0 && (
+      <section class="border-t border-botanical/12 bg-ivory py-16 lg:py-20">
+        <div class="container-editorial">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <span class="eyebrow">Continue Reading</span>
+              <h2 class="mt-3 font-serif text-display-md text-botanical-deep">Related Guides</h2>
+            </div>
+          </div>
+          <div class="mt-10 grid gap-8 md:grid-cols-3">
+            {related.map((item) => (
+              <a
+                href={withBase(`/health-resources/${item.slug}/`)}
+                class="group flex flex-col overflow-hidden border-b border-botanical/15 pb-6 transition hover:border-champagne"
+              >
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-[1.25rem] bg-stone/25">
+                  <ResponsivePicture
+                    imageKey={item.imageKey as ImageKey}
+                    alt={item.imageAlt}
+                    sizes="(max-width:768px) 100vw, 400px"
+                    imgClass="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
+                  />
+                </div>
+                <span class="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-champagne-deep">
+                  {item.category} · {item.readTime}
+                </span>
+                <h3 class="mt-1.5 font-serif text-[1.45rem] leading-snug text-botanical-deep group-hover:text-botanical">
+                  {item.title}
+                </h3>
+                <span class="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-botanical">
+                  Read Guide <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+
+  <CTASection topic={article.title} surface="sage" />
+</MainLayout>

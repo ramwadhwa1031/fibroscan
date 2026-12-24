@@ -1,0 +1,174 @@
+---
+import { BUSINESS } from '@/data/business';
+import { absoluteUrl, withBase } from '@/utils/url';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  publishDate?: string;
+  noindex?: boolean;
+  includeServiceSchema?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/images/generated/og-share.jpg',
+  ogType = 'website',
+  breadcrumbs = [],
+  publishDate,
+  noindex = false,
+  includeServiceSchema = false,
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
+const ogImageUrl = absoluteUrl(ogImage, Astro.site);
+
+// Verified-only structured data (no fake ratings, no unconfirmed address, no spammy FAQ schema)
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': `${absoluteUrl('/', Astro.site)}#clinic`,
+  name: BUSINESS.name,
+  alternateName: 'FibroScan in Mohali — Tricity Fibroscan Diagnostic',
+  url: absoluteUrl('/', Astro.site),
+  telephone: BUSINESS.phoneDisplay,
+  image: ogImageUrl,
+  areaServed: BUSINESS.serviceArea.map((city) => ({
+    '@type': 'City',
+    name: city,
+  })),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS.address.line1,
+    addressLocality: BUSINESS.address.city,
+    addressRegion: BUSINESS.address.state,
+    postalCode: BUSINESS.address.postalCode,
+    addressCountry: BUSINESS.countryCode,
+  },
+  hasMap: BUSINESS.address.mapsQueryUrl,
+  availableService: {
+    '@type': 'MedicalTest',
+    name: 'FibroScan Liver Elastography',
+    alternateName: [
+      'FibroScan in Mohali',
+      'FibroScan test in Mohali',
+      'Liver elastography Mohali',
+      'Fatty liver scan Mohali',
+      'Liver stiffness test',
+    ],
+  },
+  medicalSpecialty: 'Hepatology',
+};
+
+const serviceSchema = includeServiceSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalTest',
+      name: 'FibroScan Liver Stiffness and Fatty Liver Assessment',
+      description:
+        'Non-invasive ultrasound-based transient elastography test for liver stiffness assessment (and CAP™ steatosis assessment on compatible configurations) in Mohali.',
+      usedToDiagnose: ['Liver fibrosis', 'Fatty liver disease', 'Cirrhosis'],
+      provider: { '@id': `${absoluteUrl('/', Astro.site)}#clinic` },
+    }
+  : null;
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: absoluteUrl(item.path, Astro.site),
+        })),
+      }
+    : null;
+
+const articleSchema =
+  ogType === 'article' && publishDate
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'MedicalWebPage',
+        headline: title,
+        description,
+        url: canonicalUrl,
+        datePublished: publishDate,
+        dateModified: publishDate,
+        image: ogImageUrl,
+        publisher: {
+          '@type': 'Organization',
+          name: BUSINESS.name,
+          url: absoluteUrl('/', Astro.site),
+        },
+      }
+    : null;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#29483D" />
+<meta name="format-detection" content="telephone=yes" />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+
+{BUSINESS.placeholders.searchConsoleVerification && (
+  <meta name="google-site-verification" content={BUSINESS.placeholders.searchConsoleVerification} />
+)}
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={BUSINESS.name} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_IN" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+{serviceSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
+{breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+{articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+
+<!-- GA4 placeholder (activates only once a verified Measurement ID is supplied) -->
+{BUSINESS.placeholders.ga4MeasurementId && (
+  <>
+    <script
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${BUSINESS.placeholders.ga4MeasurementId}`}
+    ></script>
+    <script
+      is:inline
+      define:vars={{ gaId: BUSINESS.placeholders.ga4MeasurementId }}
+    >
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', gaId, { anonymize_ip: true });
+    </script>
+  </>
+)}

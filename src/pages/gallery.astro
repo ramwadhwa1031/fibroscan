@@ -1,0 +1,56 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import CTASection from '@/components/UI/CTASection.astro';
+import { MasonryGallery, type ResolvedGalleryItem } from '@/components/ImageGallery/MasonryGallery';
+import { GALLERY_ITEMS } from '@/data/gallery';
+import { IMAGE_MANIFEST, type ImageKey } from '@/data/image-manifest';
+import { withBase } from '@/utils/url';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Gallery', path: '/gallery/' },
+];
+
+const resolvedItems: ResolvedGalleryItem[] = GALLERY_ITEMS.map((item) => {
+  const asset = IMAGE_MANIFEST[item.imageKey as ImageKey];
+  return {
+    ...item,
+    avifSrcSet: asset.widths.map((w) => `${withBase(`${asset.basePath}-${w}.avif`)} ${w}w`).join(', '),
+    webpSrcSet: asset.widths.map((w) => `${withBase(`${asset.basePath}-${w}.webp`)} ${w}w`).join(', '),
+    fallbackSrc: `${asset.basePath}-${asset.widths[asset.widths.length - 1]}.webp`,
+    width: asset.width,
+    height: asset.height,
+  };
+});
+---
+
+<MainLayout
+  title="Equipment & Centre Gallery | Tricity Fibroscan Diagnostic Mohali"
+  description="Browse authentic photographs of the FibroScan mini+ unit, clinical trolley setup, manufacturer reference brochure, and educational visuals."
+  canonicalPath="/gallery/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="grain-surface bg-ivory pb-14 pt-12 lg:pb-16 lg:pt-16">
+    <div class="container-editorial">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="max-w-3xl">
+        <span class="eyebrow animate-hero-line">Visual Archive</span>
+        <h1 class="mt-4 font-serif text-display-xl text-botanical-deep animate-hero-line animate-hero-delay-1">
+          Real Equipment &amp; Centre Gallery
+        </h1>
+        <p class="mt-5 text-[16.5px] leading-[1.76] text-charcoal-soft animate-hero-line animate-hero-delay-2">
+          Every photograph is clearly labelled as either actual installed equipment photographed at our centre or supplied manufacturer / educational reference material. Tap any image to view full screen with swipe support.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ivory-light py-14 lg:py-20">
+    <div class="container-editorial">
+      <MasonryGallery client:load items={resolvedItems} />
+    </div>
+  </section>
+
+  <CTASection topic="Gallery & Equipment" surface="sage" />
+</MainLayout>

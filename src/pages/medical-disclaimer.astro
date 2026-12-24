@@ -1,0 +1,36 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import { BUSINESS } from '@/data/business';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Medical Disclaimer', path: '/medical-disclaimer/' },
+];
+---
+
+<MainLayout
+  title="Medical Disclaimer | Tricity Fibroscan Diagnostic"
+  description="Medical disclaimer for Tricity Fibroscan Diagnostic, Mohali."
+  canonicalPath="/medical-disclaimer/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-ivory pb-10 pt-12 lg:pt-16">
+    <div class="container-narrow">
+      <Breadcrumbs items={breadcrumbs} />
+      <h1 class="font-serif text-display-lg text-botanical-deep">Medical Disclaimer</h1>
+    </div>
+  </section>
+  <section class="bg-ivory-light py-14">
+    <div class="container-narrow prose-editorial">
+      <h2>Educational Information</h2>
+      <p>
+        Content on this website provides general educational awareness about FibroScan testing and liver health. It is not medical advice, diagnosis, or a treatment recommendation and does not replace consultation with a qualified physician.
+      </p>
+      <h2>Appointment Requests &amp; Clinical Care</h2>
+      <p>
+        Suitability for FibroScan and interpretation of measurements are always determined by a qualified clinician. Submitting a WhatsApp request from this site does not confirm an appointment until {BUSINESS.name} responds.
+      </p>
+    </div>
+  </section>
+</MainLayout>

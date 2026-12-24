@@ -1,0 +1,31 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/UI/Breadcrumbs.astro';
+import { FAQAccordion } from '@/components/FAQ/FAQAccordion';
+import { FAQS } from '@/data/faqs';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'FAQs', path: '/fibroscan-faq/' },
+];
+---
+
+<MainLayout
+  title="FibroScan FAQs | Tricity Fibroscan Diagnostic Mohali"
+  description="Clear answers to common questions about FibroScan testing, fasting, comfort, fatty liver, fibrosis, and booking in Phase 11, Mohali."
+  canonicalPath="/fibroscan-faq/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-ivory pb-14 pt-12 lg:pt-16">
+    <div class="container-narrow text-center">
+      <div class="flex justify-center"><Breadcrumbs items={breadcrumbs} /></div>
+      <span class="eyebrow justify-center">Answers</span>
+      <h1 class="mt-4 font-serif text-display-xl text-botanical-deep">Frequently Asked Questions</h1>
+    </div>
+  </section>
+  <section class="bg-ivory-light py-14 lg:py-20">
+    <div class="container-narrow">
+      <FAQAccordion client:load items={FAQS} showFilters={true} defaultOpenFirst={true} />
+    </div>
+  </section>
+</MainLayout>
