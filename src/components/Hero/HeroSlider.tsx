@@ -36,7 +36,7 @@ interface SlideDef {
 const SLIDES: SlideDef[] = [
   {
     id: 'slide-1-device',
-    eyebrow: 'Phase 11 · Mohali',
+    eyebrow: '',
     line1: 'FibroScan in Mohali:',
     line2: 'Your Liver Health',
     line3: 'Deserves a Closer Look',
@@ -298,19 +298,21 @@ export const HeroSlider: React.FC = () => {
               transition={{ duration: 0.32 }}
             >
               {/* Eyebrow */}
-              <motion.p
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.2em] text-[#173227]"
-              >
-                <span className="inline-block h-[2px] w-8 bg-[#D69A58]" aria-hidden="true" />
-                {slide.eyebrow}
-              </motion.p>
+              {slide.eyebrow && (
+                <motion.p
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                  className="mb-4 inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.2em] text-[#173227]"
+                >
+                  <span className="inline-block h-[2px] w-8 bg-[#D69A58]" aria-hidden="true" />
+                  {slide.eyebrow}
+                </motion.p>
+              )}
 
               {/* Headline */}
               {index === 0 ? (
-                <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.6vw,4.25rem)] leading-[1.03] tracking-[-0.025em] text-[#0F3323]">
+                <h1 className="font-serif text-[clamp(2.35rem,4.6vw,4.25rem)] leading-[1.03] tracking-[-0.025em] text-[#0F3323]">
                   <span className="block overflow-hidden">
                     <motion.span
                       className="block"
@@ -346,7 +348,7 @@ export const HeroSlider: React.FC = () => {
                 <p
                   role="heading"
                   aria-level={2}
-                  className="mt-4 font-serif text-[clamp(2.35rem,4.6vw,4.25rem)] leading-[1.03] tracking-[-0.025em] text-[#0F3323]"
+                  className="font-serif text-[clamp(2.35rem,4.6vw,4.25rem)] leading-[1.03] tracking-[-0.025em] text-[#0F3323]"
                 >
                   <span className="block overflow-hidden">
                     <motion.span

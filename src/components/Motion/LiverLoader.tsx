@@ -129,14 +129,6 @@ export const LiverLoader: React.FC = () => {
             >
               Fibroscan Diagnostic
             </motion.p>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ delay: 0.56, duration: 0.4 }}
-              className="mt-1.5 text-[11px] font-medium tracking-[0.12em] text-[#E9E2D5]/70"
-            >
-              Phase 11 · Mohali
-            </motion.p>
 
             {/* Hairline champagne progress indicator */}
             <div className="mt-8 h-[2px] w-32 overflow-hidden rounded-full bg-[#E9E2D5]/20">

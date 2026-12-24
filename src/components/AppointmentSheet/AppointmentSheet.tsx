@@ -172,10 +172,7 @@ export const AppointmentSheet: React.FC = () => {
 
             <div className="flex items-start justify-between gap-4 border-b border-botanical/12 pb-4">
               <div>
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-botanical/75">
-                  Phase 11 · Mohali
-                </p>
-                <h2 id="booking-modal-title" className="mt-1 font-serif text-[1.9rem] leading-tight text-botanical-deep">
+                <h2 id="booking-modal-title" className="font-serif text-[1.9rem] leading-tight text-botanical-deep">
                   Book an Appointment
                 </h2>
               </div>
